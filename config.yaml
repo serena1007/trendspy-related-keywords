@@ -1,0 +1,62 @@
+
+keywords:
+  - keyword: "RagBox"
+    geo: "US"
+  - keyword: "Standard Procedures"
+    geo: "US"
+  - keyword: "Drop an Egg to the Core"
+    geo: "US"
+  - keyword: "Kord"
+    geo: "US"
+
+trends:
+  provider: "trendspy"
+  timeframe: "now 7-d"
+  geo: "US"
+  cat: 0
+  language: "en"
+  proxies: []
+
+monitor:
+  rising_threshold: 500
+  breakout_threshold: 5000
+  dedup_days: 7
+  max_items_per_section: 50
+
+filters:
+  min_word_count: 1
+  exclude_patterns:
+    - "\\bdown\\b"
+    - "\\blogin\\b"
+    - "\\bsign in\\b"
+    - "\\bstatus\\b"
+  include_patterns: []
+
+rate_limit:
+  min_delay_seconds: 5.0
+  max_delay_seconds: 12.0
+  batch_size: 5
+  batch_interval_seconds: 60.0
+  max_retries: 3
+  quota_backoff_seconds: 60.0
+
+storage:
+  data_dir: "data"
+  db_path: "data/trends_history.sqlite3"
+  save_raw_json: true
+  save_csv: true
+
+notifications:
+  local:
+    enabled: true
+    formats:
+      - "markdown"
+      - "html"
+  email:
+    enabled: false
+  feishu:
+    enabled: false
+  wecom:
+    enabled: false
+  webhook:
+    enabled: false
