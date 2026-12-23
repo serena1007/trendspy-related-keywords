@@ -14,7 +14,7 @@ on:
         default: ""
   schedule:
     # Runs daily at 01:00 UTC (09:00 UTC+8)
-    - cron: "0 1 * * *"
+    - cron: "0 0 * * *"
 
 jobs:
   monitor:
